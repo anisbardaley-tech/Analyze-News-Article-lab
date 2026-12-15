@@ -16,7 +16,13 @@ def identify_most_common_word(text):
     words = re.findall(r"[a-z]+(?:'[a-z]+)?", text.lower())
     if not words:
         return None
-    most_common_word, _ = Counter(words).most_common(1)[0]
+    counts = Counter(words)
+    most_common_word = None
+    highest_count = 0
+    for word in words:
+        if counts[word] > highest_count:
+            most_common_word = word
+            highest_count = counts[word]
     return most_common_word
 
 
